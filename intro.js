@@ -2,13 +2,9 @@
   const intro = document.getElementById('site-intro');
   const video = document.getElementById('intro-video');
   const skip = document.getElementById('intro-skip');
-  const storageKey = 'songfeng-intro-seen-v1';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let seen = false;
-  try { seen = sessionStorage.getItem(storageKey) === '1'; } catch {}
-  if (seen || reducedMotion.matches || ['#rooms', '#inquiry-dialog'].includes(window.location.hash)) return;
+  if (reducedMotion.matches || ['#rooms', '#inquiry-dialog'].includes(window.location.hash)) return;
 
-  try { sessionStorage.setItem(storageKey, '1'); } catch {}
   const previousFocus = document.activeElement;
   const siblings = [...document.body.children].filter(element => element !== intro);
   const inertStates = siblings.map(element => element.inert);
